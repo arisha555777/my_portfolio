@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Information about me" />
+    <title>Contact</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Contact</h1>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <h2>Contact Form</h2>
+
+        <form
+          action="https://gibm.becknet.ch/formular/formular.php"
+          method="POST"
+        >
+          <fieldset>
+            <legend>Persönliche Daten</legend>
+
+            <p>Anrede *</p>
+
+            <input type="radio" id="frau" name="anrede" value="Frau" required />
+            <label for="frau">Frau</label>
+
+            <input type="radio" id="herr" name="anrede" value="Herr" />
+            <label for="herr">Herr</label>
+
+            <input type="radio" id="anderes" name="anrede" value="Anderes" />
+            <label for="anderes">Anderes</label>
+
+            <br /><br />
+
+            <label for="vorname">Vorname *</label><br />
+            <input
+              type="text"
+              id="vorname"
+              name="vorname"
+              minlength="2"
+              maxlength="100"
+              placeholder="Max"
+              autofocus
+              required
+            />
+
+            <br /><br />
+
+            <label for="nachname">Nachname *</label><br />
+            <input
+              type="text"
+              id="nachname"
+              name="nachname"
+              minlength="2"
+              maxlength="100"
+              placeholder="Muster"
+              required
+            />
+
+            <br /><br />
+
+            <label for="geburtstag">Geburtsdatum *</label><br />
+            <input type="date" id="geburtstag" name="geburtstag" required />
+
+            <br /><br />
+
+            <label for="email">E-Mail *</label><br />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="max@muster.ch"
+              required
+            />
+
+            <br /><br />
+
+            <label for="telefon">Telefon *</label><br />
+            <input
+              type="tel"
+              id="telefon"
+              name="telefon"
+              pattern="[0-9]{10}"
+              placeholder="0791234567"
+              required
+            />
+
+            <br /><br />
+
+            <label for="webseite">Webseite</label><br />
+            <input
+              type="url"
+              id="webseite"
+              name="webseite"
+              placeholder="https://example.ch"
+            />
+
+            <br /><br />
+
+            <label for="passwort">Passwort *</label><br />
+            <input
+              type="password"
+              id="passwort"
+              name="passwort"
+              minlength="8"
+              required
+            />
+          </fieldset>
+
+          <br />
+
+          <fieldset>
+            <legend>Adresse</legend>
+
+            <label for="strasse">Strasse *</label><br />
+            <input type="text" id="strasse" name="strasse" size="40" required />
+
+            <br /><br />
+
+            <label for="plz">PLZ *</label><br />
+            <input
+              type="number"
+              id="plz"
+              name="plz"
+              min="1000"
+              max="9999"
+              required
+            />
+
+            <br /><br />
+
+            <label for="ort">Ort</label><br />
+            <input type="text" id="ort" name="ort" value="Basel" />
+          </fieldset>
+
+          <br />
+
+          <fieldset>
+            <legend>Interessen</legend>
+
+            <label for="land">Land</label><br />
+            <select id="land" name="land">
+              <option value="">Bitte wählen</option>
+              <option value="CH">Schweiz</option>
+              <option value="DE">Deutschland</option>
+              <option value="AT">Österreich</option>
+            </select>
+
+            <br /><br />
+
+            <p>Programmiersprachen (Mehrfachauswahl)</p>
+
+            <input type="checkbox" id="html" name="sprache[]" value="HTML" />
+            <label for="html">HTML</label>
+
+            <input type="checkbox" id="css" name="sprache[]" value="CSS" />
+            <label for="css">CSS</label>
+
+            <input
+              type="checkbox"
+              id="js"
+              name="sprache[]"
+              value="JavaScript"
+            />
+            <label for="js">JavaScript</label>
+          </fieldset>
+
+          <br />
+
+          <fieldset>
+            <legend>Weitere Informationen</legend>
+
+            <label for="nachricht">Nachricht</label><br />
+            <textarea
+              id="nachricht"
+              name="nachricht"
+              rows="5"
+              cols="50"
+              maxlength="500"
+              placeholder="Ihre Nachricht..."
+            ></textarea>
+
+            <br /><br />
+
+            <label for="kundennummer">Kundennummer</label><br />
+            <input
+              type="text"
+              id="kundennummer"
+              name="kundennummer"
+              value="12345"
+              readonly
+            />
+
+            <br /><br />
+
+            <label for="status">Status</label><br />
+            <input type="text" id="status" value="Nur Anzeige" disabled />
+          </fieldset>
+
+          <br />
+
+          <input type="submit" value="Senden" />
+          <input type="reset" value="Löschen" />
+        </form>
+      </section>
+
+      <section>
+        <h2>Contact Information</h2>
+
+        <p>
+          Email:
+          <a href="mailto:arinanerushko@bbzbl-it.ch">arina@example.com</a>
+        </p>
+
+        <p>
+          Phone:
+          <a href="tel:+41791234567">+41 79 123 45 67</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>My Location</h2>
+
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2693.097228844943!2d7.591489577085282!3d47.54643637118444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4791b9ad9c816313%3A0xd15e9d6b3e7f18a9!2sAdobe%20Research%20Schweiz%20AG!5e0!3m2!1sde!2sch!4v1780660698352!5m2!1sde!2sch"
+          width="600"
+          height="450"
+          style="border: 0"
+          loading="lazy"
+        ></iframe>
+      </section>
+    </main>
+
+    <footer>
+      <p>2026 My Portfolio</p>
+    </footer>
+  </body>
+</html>

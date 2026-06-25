@@ -1,0 +1,269 @@
+/* ── Palette ── */
+:root {
+  --bg: #f5f0fa;
+  --surface: #ede4f7;
+  --surface-deep: #e0d4f0;
+  --accent: #9b72cf;
+  --accent-soft: #c4a8e8;
+  --text: #3b2d55;
+  --text-muted: #3f2f50;
+  --white: #fdfaff;
+  --glow: rgba(155, 114, 207, 0.25);
+  --shadow: rgba(90, 50, 140, 0.12);
+}
+
+/* ── Reset ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Body (CSS Grid) ── */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+}
+
+/* ── Header (Flexbox) ── */
+header {
+  grid-area: header;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1.5rem 4rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--surface-deep);
+  box-shadow: 0 2px 20px var(--shadow);
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-family: "Palatino Linotype", Palatino, serif;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+/* ── Navigation (Flexbox) ── */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ── Main Layout (CSS Grid) ── */
+main {
+  grid-area: main;
+
+  width: 100%;
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+/* ── Hero ── */
+.hero {
+  grid-column: 1 / -1;
+
+  background: linear-gradient(
+    135deg,
+    #ede4f7 0%,
+    #d8c8f0 60%,
+    #c9b5e8 100%
+  );
+
+  border-radius: 18px;
+  padding: 4rem 3rem;
+  text-align: center;
+  box-shadow: 0 4px 24px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.hero p {
+  margin-bottom: 2rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 0.85rem;
+}
+
+/* ── Sections ── */
+section {
+  background: var(--white);
+  border: 1px solid var(--surface-deep);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 4px 24px var(--shadow);
+  transition: 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-5px);
+  background: var(--surface);
+}
+
+section h2 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-family: "Palatino Linotype", Palatino, serif;
+}
+
+section p {
+  line-height: 1.7;
+  color: var(--text-muted);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* ── Profile Image ── */
+section img {
+  display: block;
+  width: 140px;
+  height: 140px;
+  margin: 1rem auto 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent-soft);
+}
+
+/* ── Audio ── */
+audio {
+  width: 100%;
+}
+
+/* ── Button ── */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #7d55b5;
+  transform: translateY(-2px);
+}
+
+/* ── Footer ── */
+footer {
+  grid-area: footer;
+
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--surface-deep);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* ── Breakpoint 1: Tablet ── */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    padding: 1.2rem 2rem;
+  }
+}
+
+/* ── Breakpoint 2: Mobile ── */
+@media (max-width: 640px) {
+  header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  main {
+    padding: 0 1rem;
+  }
+
+  section {
+    padding: 1.5rem;
+  }
+
+  .hero {
+    padding: 3rem 1.5rem;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+}
